@@ -1,0 +1,35 @@
+{
+  "name": "video-processing-pipeline",
+  "version": "1.0.0",
+  "description": "Distributed video processing platform with ML-powered analytics",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:workers\" \"npm run dev:ml\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:workers": "cd workers && npm run dev",
+    "dev:ml": "cd ml-service && source venv/bin/activate && python main.py",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build": "npm run build:backend && npm run build:workers && npm run build:frontend",
+    "build:backend": "cd backend && npm run build",
+    "build:workers": "cd workers && npm run build",
+    "build:frontend": "cd frontend && npm run build",
+    "install:all": "npm install && cd backend && npm install && cd ../workers && npm install && cd ../frontend && npm install",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "docker:build": "docker-compose build"
+  },
+  "keywords": [
+    "video-processing",
+    "distributed-systems",
+    "ml",
+    "yolo",
+    "ffmpeg",
+    "nextjs"
+  ],
+  "author": "Paritosh Dwivedi",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
